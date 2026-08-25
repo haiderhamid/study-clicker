@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin - Study Clicker</title>
+    <link href="/css/bootstrap.css" rel="stylesheet" />
+    <script src="/js/bootstrap.js" defer></script>
+    <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark px-3 mb-4">
+    <a class="navbar-brand" href="/">DATA1700 Clicker</a>
+    <a class="nav-link text-white" href="/admin/index.html">Admin</a>
+</nav>
+
+<div class="container">
+    <h1>Admin Panel</h1>
+
+<div class="card mb-5">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2>Upgrades</h2>
+                <button class="btn btn-primary" onclick="openUpgradeModal(null)">Create Upgrade</button>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Cost</th>
+                        <th>Title</th>
+                        <th>CPS Multi</th>
+                        <th>Click Multi</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="upgradeTableBody"></tbody>
+            </table>
+        </div>
+</div>
+
+    <div class="card mb-5">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2>Auto Clickers</h2>
+                <button class="btn btn-primary" onclick="openAutoClickerModal(null)">Create Auto Clicker</button>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Cot</th>
+                        <th>CPS</th>
+                        <th>Title</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="autoclickerTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="upgradeModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="upgradeModalTitle">Upgrade</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="upgradeId" />
+                <div class="mb-3">
+                    <label>Name</label>
+                    <input type="text" class="form-control" id="upgradeName" />
+                </div>
+                <div class="mb-3">
+                    <label>Cost</label>
+                    <input type="number" class="form-control" id="upgradeCost" />
+                </div>
+                <div class="mb-3">
+                    <label>Title</label>
+                    <input type="text" class="form-control" id="upgradeTitle" />
+                </div>
+                <div class="mb-3">
+                    <label>CPS Multiplier</label>
+                    <input type="number" class="form-control" id="upgradeCpsMulti" />
+                </div>
+                <div class="mb-3">
+                    <label>Click Multiplier</label>
+                    <input type="number" class="form-control" id="upgradeClickMulti" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveUpgrade()">Save</button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="autoclickerModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="autoclickerModalTitle">Auto Clicker</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+            <div class="modal-body">
+                <input type="hidden" id="autoclickerId" />
+                <div class="mb-3">
+                    <label>Name</label>
+                    <input type="text" class="form-control" id="autoclickerName" />
+                </div>
+                <div class="mb-3">
+                    <label>Cost</label>
+                    <input type="number" class="form-control" id="autoclickerCost" />
+            </div>
+                <div class="mb-3">
+                    <label>CPS</label>
+                    <input type="number" class="form-control" id="autoclickerCps" />
+                </div>
+                <div class="mb-3">
+                    <label>Title</label>
+                    <input type="text" class="form-control" id="autoclickerTitle" />
+            </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="saveAutoClicker()">Save</button>
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+    </div>
+    </div>
+</div>
+
+</body>
+
+</html>
